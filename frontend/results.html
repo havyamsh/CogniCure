@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Today's Results</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Today's Health Insights</h1>
+        <a href="/" class="btn">← Home</a>
+
+        {% if today %}
+        <div class="score-big">
+            <h2>Lifestyle Stability Score</h2>
+            <div class="score-circle" style="background: {% if today.stability_score >= 70 %}#4caf50{% elif today.stability_score >= 50 %}#ff9800{% else %}#f44336{% endif %}">
+                {{ today.stability_score }}
+            </div>
+        </div>
+
+        <h3>Predictions</h3>
+        <ul>
+            <li>Fatigue Risk: {{ "%.1f"|format(today.predictions.fatigue) }}/10</li>
+            <li>Acidity Risk: {{ "%.1f"|format(today.predictions.acidity) }}/10</li>
+            <li>Stability: {{ "%.1f"|format(today.predictions.stability) }}/10</li>
+        </ul>
+
+        <h3>Recommendations</h3>
+        <ul class="recs">
+            {% for rec in today.recommendations %}
+            <li>{{ rec }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>7-Day Trend</h3>
+        <canvas id="trendChart" height="100"></canvas>
+        {% else %}
+        <p>No data yet. Complete the morning survey!</p>
+        {% endif %}
+
+        <script>
+            const ctx = document.getElementById('trendChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: {{ history_dates|safe }},
+                    datasets: [{
+                        label: 'Stability Score',
+                        data: {{ history_scores|safe }},
+                        borderColor: '#2196f3',
+                        backgroundColor: 'rgba(33,150,243,0.2)',
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: { y: { min: 0, max: 100 } }
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

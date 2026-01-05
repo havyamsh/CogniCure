@@ -1,0 +1,76 @@
+{
+  "default_user": {
+    "persona": {
+      "age": 21,
+      "gender": "male",
+      "work_type": "student",
+      "usual_sleep": 6.0,
+      "caffeine_habit": "sometimes"
+    },
+    "persona_setup": true,
+    "history": [
+      {
+        "date": "2025-12-28",
+        "inputs": {
+          "sleep_hours": 4.0,
+          "sleep_quality_bad": 0,
+          "wake_up_tired": 1,
+          "caffeine_late": 1,
+          "screen_time_evening": 2.0,
+          "stress_level": 5.0,
+          "heavy_food_late": 0,
+          "alcohol_intake": "none"
+        },
+        "predictions": {
+          "fatigue": 10.0,
+          "acidity": 10.0,
+          "stability": 10.0
+        },
+        "stability_score": 0,
+        "recommendations": [
+          "High fatigue detected — try a short power nap or light movement.",
+          "Acidity risk elevated — avoid spicy/heavy meals today.",
+          "Prioritize sleep tonight — aim for 7–9 hours.",
+          "Consider herbal tea or deep breathing for recovery.",
+          "Low stability today — focus on rest and routine."
+        ]
+      }
+    ],
+    "today": {
+      "date": "2025-12-28",
+      "inputs": {
+        "sleep_hours": 4.0,
+        "sleep_quality_bad": 0,
+        "wake_up_tired": 1,
+        "caffeine_late": 1,
+        "screen_time_evening": 2.0,
+        "stress_level": 5.0,
+        "heavy_food_late": 0,
+        "alcohol_intake": "none"
+      },
+      "predictions": {
+        "fatigue": 10.0,
+        "acidity": 10.0,
+        "stability": 10.0
+      },
+      "stability_score": 0,
+      "recommendations": [
+        "High fatigue detected — try a short power nap or light movement.",
+        "Acidity risk elevated — avoid spicy/heavy meals today.",
+        "Prioritize sleep tonight — aim for 7–9 hours.",
+        "Consider herbal tea or deep breathing for recovery.",
+        "Low stability today — focus on rest and routine."
+      ]
+    },
+    "temp_inputs": {
+      "sleep_hours": 4.0,
+      "sleep_quality_bad": 0,
+      "wake_up_tired": 1,
+      "caffeine_late": 1,
+      "screen_time_evening": 2.0,
+      "stress_level": 5.0,
+      "heavy_food_late": 0,
+      "alcohol_intake": "none"
+    }
+  }
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login • CogniCure</title>
+
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --card-bg: rgba(20, 20, 20, 0.8);
+            --gold-primary: #FFD700;
+            --gold-secondary: #D4AF37;
+            --gold-glow: #ffed4e;
+            --text-primary: #f5f5f5;
+            --text-secondary: #cccccc;
+            --border-gold: rgba(255, 215, 0, 0.3);
+            --shadow-gold: 0 0 40px rgba(255, 215, 0, 0.25);
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-attachment: fixed;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            background: var(--card-bg);
+            border-radius: 28px;
+            border: 1px solid var(--border-gold);
+            backdrop-filter: blur(15px);
+            box-shadow: var(--shadow-gold), 0 20px 60px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 1.3em;
+            margin-bottom: 40px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        input {
+            padding: 18px 24px;
+            background: rgba(30, 30, 30, 0.8);
+            border: 2px solid var(--border-gold);
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2em;
+            transition: var(--transition);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+            transform: scale(1.03);
+        }
+
+        button {
+            padding: 18px;
+            background: linear-gradient(45deg, var(--gold-secondary), var(--gold-primary));
+            color: #000;
+            font-weight: bold;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.7);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.8s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        .footer-text {
+            margin-top: 30px;
+            color: var(--text-secondary);
+            font-size: 1.1em;
+        }
+
+        .footer-text a {
+            color: var(--gold-primary);
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .footer-text a:hover {
+            text-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        @media (max-width: 480px) {
+            .login-container { padding: 30px; }
+            h1 { font-size: 2.5em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>CogniCure</h1>
+        <p class="subtitle">Welcome back. Your wellness journey continues.</p>
+
+        <form action="/login" method="post">
+            <input type="text" name="username" placeholder="Username" required autofocus>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="footer-text">
+            New here? <a href="/signup">Create an account</a>
+        </p>
+    </div>
+</body>
+</html>

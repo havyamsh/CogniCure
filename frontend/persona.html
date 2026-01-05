@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalize Your Journey • HealthPersona</title>
+
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --card-bg: rgba(20, 20, 20, 0.8);
+            --gold-primary: #FFD700;
+            --gold-secondary: #D4AF37;
+            --gold-glow: #ffed4e;
+            --text-primary: #f5f5f5;
+            --text-secondary: #cccccc;
+            --border-gold: rgba(255, 215, 0, 0.3);
+            --shadow-gold: 0 0 40px rgba(255, 215, 0, 0.25);
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+        }
+
+        .persona-card {
+            background: var(--card-bg);
+            border-radius: 32px;
+            border: 1px solid var(--border-gold);
+            padding: 60px;
+            backdrop-filter: blur(15px);
+            box-shadow: var(--shadow-gold), 0 20px 80px rgba(0, 0, 0, 0.7);
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3.2em;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
+
+        p.subtitle {
+            text-align: center;
+            font-size: 1.5em;
+            color: var(--text-secondary);
+            margin-bottom: 60px;
+            line-height: 1.6;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 1.4em;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        input, select {
+            padding: 20px 24px;
+            background: rgba(30, 30, 30, 0.8);
+            border: 2px solid var(--border-gold);
+            border-radius: 50px;
+            color: white;
+            font-size: 1.3em;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.5);
+            transform: scale(1.04);
+        }
+
+        button {
+            grid-column: 1 / -1;
+            padding: 22px;
+            background: linear-gradient(45deg, var(--gold-secondary), var(--gold-primary));
+            color: #000;
+            font-weight: bold;
+            font-size: 1.6em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 15px 50px rgba(255, 215, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        button:hover {
+            transform: translateY(-12px) scale(1.05);
+            box-shadow: 0 30px 80px rgba(255, 215, 0, 0.7);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.9s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .back-link a {
+            color: var(--gold-primary);
+            text-decoration: none;
+            font-size: 1.3em;
+            transition: var(--transition);
+        }
+
+        .back-link a:hover {
+            text-shadow: 0 0 25px var(--gold-glow);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 20px; }
+            h1 { font-size: 2.6em; }
+            form { grid-template-columns: 1fr; }
+            .persona-card { padding: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="persona-card">
+            <h1>🌟 Personalize Your Journey</h1>
+            <p class="subtitle">
+                Tell me a little about yourself so I can tailor your wellness experience perfectly.
+            </p>
+
+            <form action="/persona" method="post">
+                <div class="form-group">
+                    <label for="age">Your Age</label>
+                    <input type="number" name="age" id="age" min="18" max="100" required placeholder="e.g., 32">
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select name="gender" id="gender" required>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                        <option value="prefer_not">Prefer not to say</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="work_type">Primary Work Style</label>
+                    <select name="work_type" id="work_type" required>
+                        <option value="desk">Desk Job (Office/Sedentary)</option>
+                        <option value="active">Active (On Feet/Physical)</option>
+                        <option value="hybrid">Hybrid</option>
+                        <option value="remote">Remote/Home-Based</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="usual_sleep">Usual Sleep Hours per Night</label>
+                    <input type="number" step="0.5" name="usual_sleep" id="usual_sleep" min="3" max="12" required placeholder="e.g., 7.5">
+                </div>
+
+                <div class="form-group">
+                    <label for="caffeine_habit">Caffeine Habit</label>
+                    <select name="caffeine_habit" id="caffeine_habit" required>
+                        <option value="none">None</option>
+                        <option value="morning_only">Morning Only</option>
+                        <option value="throughout_day">Throughout the Day</option>
+                        <option value="evening_too">Including Evening</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="health_goal">Your Primary Health Goal</label>
+                    <select name="health_goal" id="health_goal" required>
+                        <option value="general_fitness">General Fitness & Energy</option>
+                        <option value="weight_loss">Weight Loss</option>
+                        <option value="build_muscle">Build Muscle & Strength</option>
+                        <option value="reduce_stress">Reduce Stress & Improve Sleep</option>
+                        <option value="better_habits">Build Better Daily Habits</option>
+                    </select>
+                </div>
+
+                <button type="submit">Complete Setup & Begin</button>
+            </form>
+
+            <div class="back-link">
+                <a href="/logout">← Log Out</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
